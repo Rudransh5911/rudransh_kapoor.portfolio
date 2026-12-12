@@ -35,8 +35,9 @@
                 <li><a class="nav__link" href="#about">about</a></li>
             </ul>
 
-            <a class="nav__logo" href="index.html">rudy.</a>
-
+            <button class="nav__logo" id="gravity-trigger" type="button" aria-label="Activate gravity mode">
+                rudy.
+            </button>
             <ul class="nav__links nav__links--right">
                 <li><a class="nav__link" href="#resume">résumé</a></li>
                 <li><a class="nav__link" href="#contact">contact</a></li>
@@ -215,6 +216,57 @@
 
             </div>
         </section>
+        <!-- EDUCATION -->
+        <section class="education" id="education">
+
+            <h2 class="section__heading">education.</h2>
+
+            <div class="education__item">
+
+                <div class="education__logo">
+                    <img src="assets/images/BCIT_logo.png" alt="BCIT logo">
+                </div>
+
+                <div class="education__details">
+
+                    <h3>British Columbia Institute of Technology</h3>
+
+                    <p class="education__program">
+                        Computer Systems Technology — Diploma
+                    </p>
+
+                    <p class="education__date">
+                        September 2026 — Present
+                    </p>
+
+                    <p class="education__location">
+                        Burnaby, British Columbia, Canada
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- MAP -->
+        <section class="journey" id="journey">
+
+            <h2 class="section__heading">The journey so far.</h2>
+
+            <p class="journey__subtitle">
+                still moving, still building.
+            </p>
+
+            <div class="journey__map">
+                <img src="assets/images/journey-map.svg"
+                    alt="My journey from starting at BCIT to building my portfolio, with Term 2 as my next milestone.">
+            </div>
+
+            <p class="journey__ending">
+                the best is yet to be built.
+            </p>
+
+        </section>
     </main>
     <nav class="floating-nav" aria-label="Section navigation">
 
@@ -240,6 +292,7 @@
 
     </nav>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
     <script src="script.js"></script>
 </body>
 

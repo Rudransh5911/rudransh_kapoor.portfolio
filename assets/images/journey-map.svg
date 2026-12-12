@@ -1,0 +1,404 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 500 580">
+
+    <defs>
+
+        <!-- Organic feathered edges -->
+        <filter id="soft-edge"
+                x="-50%" y="-50%"
+                width="200%" height="200%">
+            <feGaussianBlur stdDeviation="29"/>
+        </filter>
+
+        <mask id="map-mask"
+              maskUnits="userSpaceOnUse"
+              x="0" y="0" width="500" height="580">
+
+            <rect width="500" height="580" fill="black"/>
+
+            <path d="M155 97
+                     Q195 42 260 70
+                     Q342 48 380 125
+                     Q426 163 390 222
+                     Q435 279 396 333
+                     Q405 397 337 423
+                     Q300 480 235 448
+                     Q157 472 123 400
+                     Q70 359 102 295
+                     Q65 232 103 185
+                     Q81 130 155 97Z"
+                  fill="white"
+                  filter="url(#soft-edge)"/>
+        </mask>
+
+        <!-- Buildings and smaller streets -->
+        <pattern id="city"
+                 width="39" height="34"
+                 patternUnits="userSpaceOnUse"
+                 patternTransform="rotate(-29)">
+
+            <rect width="39" height="34" fill="#DCE5D7"/>
+
+            <path d="M4 4 H16 V14 H4Z
+                     M23 4 H35 V14 H23Z
+                     M4 21 H16 V30 H4Z
+                     M23 21 H35 V30 H23Z"
+                  fill="#C3D0C0"/>
+
+            <path d="M0 0 H39
+                     M0 0 V34
+                     M19.5 0 V34
+                     M0 17 H39"
+                  stroke="#F1F3EC"
+                  stroke-width="3"
+                  fill="none"/>
+        </pattern>
+
+        <!-- Improved outer ghost fade -->
+        <radialGradient id="ghost-fade"
+                gradientUnits="userSpaceOnUse"
+                cx="250" cy="290" r="250"
+                gradientTransform="translate(0 -58) scale(1 1.2)">
+
+    <stop offset="0%" stop-color="white"/>
+    <stop offset="45%" stop-color="white"/>
+    <stop offset="65%" stop-color="white" stop-opacity=".65"/>
+    <stop offset="80%" stop-color="white" stop-opacity=".25"/>
+    <stop offset="92%" stop-color="white" stop-opacity=".04"/>
+    <stop offset="100%" stop-color="white" stop-opacity="0"/>
+
+</radialGradient>
+
+        <mask id="ghost-mask"
+      maskUnits="userSpaceOnUse"
+      x="0" y="0"
+      width="500" height="580">
+
+    <rect width="500" height="580"
+          fill="url(#ghost-fade)"/>
+
+</mask>
+
+        <!-- Current milestone glow -->
+        <radialGradient id="current-glow">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%"
+                  stop-color="#FFFFFF"
+                  stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- Future route fade -->
+        <linearGradient id="future-fade"
+                        x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#111111"/>
+            <stop offset="70%" stop-color="#111111"/>
+            <stop offset="100%"
+                  stop-color="#90AE8E"
+                  stop-opacity="0"/>
+        </linearGradient>
+
+        <!-- Main street network -->
+        <g id="streets"
+           fill="none"
+           stroke-linecap="round">
+
+            <path d="M-10 102 L143 161 L251 108
+                     L382 170 L510 110
+                     M-10 290 L129 251 L236 322
+                     L352 250 L510 311
+                     M-10 409 L142 369 L266 431
+                     L392 381 L510 440"
+                  stroke-width="7"/>
+
+            <path d="M165 -10 L143 161 L129 251
+                     L142 369 L188 590
+                     M324 -10 L251 108 L287 200
+                     L236 322 L266 431 L320 590"
+                  stroke-width="5"/>
+        </g>
+
+    </defs>
+
+
+    <!-- ==========================================
+         IMPROVED OUTER CURVED CONTOURS
+         ========================================== -->
+
+    <g mask="url(#ghost-mask)"
+       stroke="#90AE8E"
+       stroke-width="1"
+       fill="none"
+       transform="rotate(-19 250 255)">
+
+        <ellipse cx="250" cy="255"
+                 rx="125" ry="174" opacity=".38"/>
+
+        <ellipse cx="250" cy="255"
+                 rx="141" ry="192" opacity=".35"/>
+
+        <ellipse cx="250" cy="255"
+                 rx="157" ry="210" opacity=".32"/>
+
+        <ellipse cx="250" cy="255"
+                 rx="173" ry="228" opacity=".29"/>
+
+        <ellipse cx="250" cy="255"
+                 rx="189" ry="246" opacity=".26"/>
+
+        <ellipse cx="250" cy="255"
+                 rx="205" ry="264" opacity=".23"/>
+
+        <ellipse cx="250" cy="255"
+                 rx="221" ry="282" opacity=".20"/>
+
+        <ellipse cx="250" cy="255"
+                 rx="237" ry="300" opacity=".17"/>
+
+        <ellipse cx="250" cy="255"
+                 rx="253" ry="318" opacity=".14"/>
+
+        <ellipse cx="250" cy="255"
+                 rx="269" ry="336" opacity=".0.845"/>
+
+    </g>
+
+
+    <!-- ==========================================
+         MAIN MAP LANDSCAPE
+         ========================================== -->
+
+    <g mask="url(#map-mask)">
+
+        <!-- Base terrain -->
+        <rect width="500" height="580" fill="#DCE5D7"/>
+
+        <!-- City buildings -->
+        <rect width="500" height="580" fill="url(#city)"/>
+
+        <!-- Parks and green spaces -->
+        <g fill="#B8CCAF">
+
+            <path d="M92 95 L140 67 L182 97
+                     L158 142 L110 136Z"/>
+
+            <path d="M320 110 L369 81 L404 127
+                     L365 170 L322 156Z"/>
+
+            <path d="M100 263 L146 229 L178 265
+                     L159 314 L109 305Z"/>
+
+            <path d="M332 341 L389 318 L417 367
+                     L366 402 L325 384Z"/>
+
+            <path d="M156 402 L206 379 L242 415
+                     L217 455 L163 448Z"/>
+
+        </g>
+
+        <!-- River -->
+        <path d="M-20 181
+                 C102 124 157 169 207 235
+                 S298 311 360 289
+                 S449 259 520 323"
+              stroke="#C1D9D5"
+              stroke-width="30"
+              fill="none"/>
+
+        <!-- Main streets -->
+        <use href="#streets" stroke="#F1F3EC"/>
+
+        <!-- Fine terrain contours -->
+        <g stroke="#9FB398"
+           stroke-width=".65"
+           fill="none"
+           opacity=".7">
+
+            <path d="M25 20 Q120 125 34 235 T76 480"/>
+            <path d="M31 20 Q125 125 40 235 T83 480"/>
+            <path d="M37 20 Q130 125 46 235 T90 480"/>
+            <path d="M43 20 Q135 125 52 235 T97 480"/>
+            <path d="M49 20 Q140 125 58 235 T104 480"/>
+            <path d="M55 20 Q145 125 64 235 T111 480"/>
+            <path d="M61 20 Q150 125 70 235 T118 480"/>
+            <path d="M67 20 Q155 125 76 235 T125 480"/>
+            <path d="M73 20 Q160 125 82 235 T132 480"/>
+            <path d="M79 20 Q165 125 88 235 T139 480"/>
+            <path d="M85 20 Q170 125 94 235 T146 480"/>
+            <path d="M91 20 Q175 125 100 235 T153 480"/>
+            <path d="M97 20 Q180 125 106 235 T160 480"/>
+
+        </g>
+
+    </g>
+
+
+    <!-- ==========================================
+         GHOST STREETS
+         ========================================== -->
+
+    <g mask="url(#ghost-mask)" opacity=".11">
+        <use href="#streets" stroke="#90AE8E"/>
+    </g>
+
+
+    <!-- ==========================================
+         JOURNEY ROUTE
+         ========================================== -->
+
+    <!-- Completed journey -->
+    <path d="M169 110
+             C275 110 290 157 244 196
+             S184 258 288 297
+             S347 357 260 395"
+          fill="none"
+          stroke="#111111"
+          stroke-width="3.8"
+          stroke-linecap="round"/>
+
+    <!-- Dashed road centreline -->
+    <path d="M169 110
+             C275 110 290 157 244 196
+             S184 258 288 297
+             S347 357 260 395"
+          fill="none"
+          stroke="#DCE5D7"
+          stroke-width=".65"
+          stroke-dasharray="4 5"
+          opacity=".7"/>
+
+    <!-- Future journey -->
+    <path d="M260 395
+             Q214 432 267 468
+             T290 513"
+          fill="none"
+          stroke="url(#future-fade)"
+          stroke-width="2.8"
+          stroke-dasharray="5 5"/>
+
+
+    <!-- ==========================================
+         CURRENT POSITION GLOW
+         ========================================== -->
+
+    <circle cx="260" cy="395" r="35"
+            fill="url(#current-glow)"/>
+
+
+    <!-- ==========================================
+         MILESTONE MARKERS
+         ========================================== -->
+
+    <g fill="#111111"
+       stroke="#DCE5D7"
+       stroke-width="1.5">
+
+        <circle cx="169" cy="110" r="13"/>
+        <circle cx="244" cy="196" r="13"/>
+        <circle cx="288" cy="297" r="13"/>
+        <circle cx="260" cy="395" r="13"/>
+
+    </g>
+
+    <!-- Milestone numbers -->
+    <g fill="#F5F5F0"
+       font-family="monospace"
+       font-size="9"
+       text-anchor="middle">
+
+        <text x="169" y="113.5">01</text>
+        <text x="244" y="199.5">02</text>
+        <text x="288" y="300.5">03</text>
+        <text x="260" y="398.5">04</text>
+
+    </g>
+
+
+    <!-- ==========================================
+         MILESTONE TITLES
+         ========================================== -->
+
+    <g fill="#111111"
+       font-family="Georgia, serif"
+       font-size="13"
+       font-weight="600">
+
+        <text x="189" y="99">
+            Started at BCIT
+        </text>
+
+        <text x="264" y="187">
+            Learning to build
+        </text>
+
+        <text x="268" y="288" text-anchor="end">
+            Completed Term 1
+        </text>
+
+        <text x="280" y="390">
+            Building my portfolio
+        </text>
+
+    </g>
+
+    <!-- Milestone dates -->
+    <g fill="#344332"
+       font-family="monospace"
+       font-size="8">
+
+        <text x="189" y="112">
+            SEP 2026
+        </text>
+
+        <text x="264" y="200">
+            FALL 2026
+        </text>
+
+        <text x="268" y="301" text-anchor="end">
+            DEC 2026
+        </text>
+
+        <text x="280" y="404">
+            YOU ARE HERE
+        </text>
+
+    </g>
+
+
+    <!-- ==========================================
+         NEXT MILESTONE
+         ========================================== -->
+
+    <circle cx="267" cy="468" r="5"
+            stroke="#90AE8E"
+            fill="#111111"/>
+
+    <text x="282" y="472"
+          fill="#90AE8E"
+          font-family="Georgia, serif"
+          font-size="12">
+        Term 2
+    </text>
+
+
+    <!-- ==========================================
+         PERSONAL QUOTES
+         ========================================== -->
+
+    <text x="57" y="52"
+          fill="#90AE8E"
+          font-family="Georgia, serif"
+          font-style="italic"
+          font-size="10">
+        every journey starts somewhere.
+    </text>
+
+    <text x="90" y="340"
+          fill="#354833"
+          font-family="Georgia, serif"
+          font-style="italic"
+          font-size="11">
+        learning by doing.
+    </text>
+
+</svg>
