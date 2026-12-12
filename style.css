@@ -497,3 +497,251 @@ html {
         transition: none;
     }
 }
+
+/* ==========================================================
+   11. PROJECT HIGHLIGHTS
+   ========================================================== */
+
+.projects {
+    width: 100%;
+    max-width: 48rem;
+
+    margin: 3rem auto 0;
+    scroll-margin-top: 2rem;
+}
+
+.projects__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 1.25rem;
+}
+
+.projects__header h2 {
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Carousel controls */
+
+.projects__controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.projects__controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 2rem;
+    height: 2rem;
+
+    background-color: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+
+    color: var(--color-text);
+    cursor: pointer;
+
+    transition: border-color 0.2s ease;
+}
+
+.projects__controls button:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.projects__controls svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Carousel */
+
+.projects__carousel {
+    display: flex;
+    overflow-x: auto;
+
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    border-radius: 0.75rem;
+}
+
+.projects__carousel::-webkit-scrollbar {
+    display: none;
+}
+
+/* Project card */
+
+.project-card {
+    flex: 0 0 100%;
+    min-width: 0;
+
+    display: grid;
+    gap: 1.25rem;
+
+    padding: 1rem;
+
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+
+    scroll-snap-align: start;
+}
+
+/* Temporary project preview */
+
+.project-card__image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+
+    aspect-ratio: 16 / 10;
+
+    background-color: var(--color-bg);
+    border-radius: 0.5rem;
+
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+}
+
+.project-card__image svg {
+    width: 2.5rem;
+    height: 2.5rem;
+
+    color: var(--color-accent);
+}
+
+/* Project details */
+
+.project-card__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.project-card__content h3 {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.project-card__content p {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    margin: 0.75rem 0;
+}
+
+/* Technology tags */
+
+.project-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.project-card__tags span {
+    padding: 0.25rem 0.625rem;
+
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+
+    color: var(--color-accent);
+    font-size: 0.75rem;
+}
+
+/* Project counter */
+
+.projects__counter {
+    margin-top: 0.75rem;
+
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+#current-project {
+    color: var(--color-accent);
+}
+
+/* Desktop layout */
+
+@media (min-width: 768px) {
+    .project-card {
+        grid-template-columns: 1fr 1fr;
+        padding: 1.25rem;
+    }
+}
+
+/* ==========================================================
+   SKILLS SECTION
+   ========================================================== */
+
+.skills {
+    padding-block: 3rem;
+}
+
+.skills__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.skills__group h3 {
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    margin: 0 0 0.75rem;
+}
+
+.skills__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skills__list span {
+    padding: 0.4rem 0.85rem;
+
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+
+    font-size: var(--text-small);
+    color: var(--color-text);
+
+    transition: border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.skills__list span:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+    .skills__grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+.skills__list span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.skills__list i {
+    font-size: 1.1rem;
+}
