@@ -43,9 +43,75 @@
         </nav>
     </header>
     <main class="container">
+        <section class="hero" aria-label="Introduction">
+
+            <div class="hero__identity">
+
+                <svg class="hero__name" viewBox="0 0 320 130" role="img" aria-label="Rudransh Kapoor">
+
+                    <defs>
+                        <path id="name-curve" d="M45 130 A115 115 0 0 1 275 130">
+                        </path>
+                    </defs>
+
+                    <text>
+                        <textPath href="#name-curve" startOffset="50%" text-anchor="middle">
+                            Rudransh Kapoor
+                        </textPath>
+                    </text>
+
+                </svg>
+
+                <div class="hero__avatar">
+                    <span>RK</span>
+                </div>
+
+            </div>
+
+            <p class="hero__tagline">
+                a developer in the making.
+            </p>
+            <!-- Terminal button -->
+            <button class="hero__terminal" id="whoami" type="button">
+                <span class="terminal__prompt">$</span>
+                <span>whoami</span>
+                <span class="terminal__cursor">_</span>
+            </button>
+
+            <!-- Personal introduction -->
+            <p class="hero__intro" id="hero-intro">
+                Hey! I'm Rudransh, a computer systems technology
+                student at bcit. i enjoy building things, solving
+                problems and figuring out how they work.
+            </p>
+
+        </section>
         <!-- Sections will be added here, one feature at a time -->
     </main>
+    <nav class="floating-nav" aria-label="Section navigation">
 
+        <a href="#projects" class="floating-nav__link">
+            <i data-lucide="folder-code"></i>
+            <span>projects</span>
+        </a>
+
+        <a href="#skills" class="floating-nav__link">
+            <i data-lucide="code-2"></i>
+            <span>skills</span>
+        </a>
+
+        <a href="#education" class="floating-nav__link">
+            <i data-lucide="graduation-cap"></i>
+            <span>education</span>
+        </a>
+
+        <a href="#journey" class="floating-nav__link">
+            <i data-lucide="route"></i>
+            <span>journey</span>
+        </a>
+
+    </nav>
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="script.js"></script>
 </body>
 

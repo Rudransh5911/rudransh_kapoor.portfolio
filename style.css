@@ -43,8 +43,11 @@
     box-sizing: border-box;
 }
 
+html,
 body {
     margin: 0;
+    padding: 0;
+    width: 100%;
 }
 
 /* ==========================================================
@@ -175,18 +178,34 @@ a:hover {
 /* Mobile navigation */
 @media (max-width: 767px) {
     .nav {
-        --text-nav: clamp(0.875rem, 4vw, 1rem);
+        --text-nav: clamp(0.8125rem, 3.6vw, 1rem);
         --text-logo: clamp(1.375rem, 6vw, 1.625rem);
-        --nav-gap: 0;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
 
         width: 100%;
         max-width: 100%;
+        min-width: 0;
+
+        margin: 0 auto;
         padding: 1.5rem 1rem;
-        justify-content: space-between;
+        gap: 0;
     }
 
     .nav__links {
         display: contents;
+    }
+
+    .nav__links li {
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav__link,
+    .nav__logo {
+        white-space: nowrap;
     }
 }
 /* Desktop */
@@ -251,5 +270,230 @@ a:hover {
 @media (prefers-reduced-motion: reduce) {
     .entrance-reveal.is-active {
         display: none;
+    }
+}
+
+/* ==========================================================
+   8. HERO SECTION
+   ========================================================== */
+
+.hero {
+    --hero-width: clamp(16rem, 75vw, 20rem);
+    --avatar-size: clamp(8rem, 40vw, 10rem);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+}
+
+.hero__identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: var(--hero-width);
+    max-width: 100%;
+}
+
+/* Curved name */
+
+.hero__name {
+    display: block;
+    width: 100%;
+    overflow: visible;
+}
+
+.hero__name text {
+    fill: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 29px;
+    font-weight: 500;
+}
+
+/* Temporary avatar */
+
+.hero__avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: var(--avatar-size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+
+    margin-top: -6rem;
+    overflow: hidden;
+}
+
+/* Future avatar image */
+
+.hero__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Tagline */
+
+.hero__tagline {
+    font-family: var(--font-heading);
+    font-size: clamp(0.875rem, 3.5vw, 1rem);
+    font-weight: 500;
+    font-style: italic;
+    color: var(--color-text);
+    margin: 0.75rem 0 0;
+}
+
+/* ==========================================================
+   9. HERO INTERACTIONS
+   ========================================================== */
+
+/* Terminal button */
+
+.hero__terminal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+
+    margin-top: 1.25rem;
+    padding: 0.75rem 1.5rem;
+
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 2rem;
+
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.hero__terminal:hover {
+    border-color: var(--color-accent);
+}
+
+.terminal__prompt,
+.terminal__cursor {
+    color: var(--color-accent);
+}
+
+/* Personal introduction */
+
+.hero__intro {
+    width: 100%;
+    max-width: 32rem;
+
+    margin: 1.75rem auto 0;
+
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: clamp(0.9375rem, 3.8vw, 1.0625rem);
+
+    line-height: 1.8;
+    text-align: center;
+}
+
+
+
+.hero__terminal:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__terminal{
+         transition: none;
+    }
+}
+
+/* ==========================================================
+   10. FLOATING NAVIGATION
+   ========================================================== */
+
+.floating-nav {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.25rem, 2vw, 1rem);
+
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    padding: 0.5rem 0.75rem;
+
+    background-color: var(--color-accent);
+    border-radius: 3rem;
+}
+
+.floating-nav__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+
+    padding: 0.5rem clamp(0.25rem, 2vw, 0.75rem);
+
+    color: var(--color-bg);
+    font-size: 0.75rem;
+    text-decoration: none;
+    white-space: nowrap;
+
+    border-radius: 1.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.floating-nav__link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.floating-nav__link:hover {
+    background-color: var(--color-accent-hover);
+    color: var(--color-bg);
+}
+
+.floating-nav__link:focus-visible {
+    outline: 2px solid var(--color-bg);
+    outline-offset: 2px;
+}
+
+/* Prevent navigation from covering page content */
+
+main.container {
+    padding-bottom: 7rem;
+}
+
+/* Smooth section navigation */
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .floating-nav__link {
+        transition: none;
     }
 }
