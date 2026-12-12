@@ -1,0 +1,255 @@
+/* ==========================================================
+   1. DESIGN TOKENS
+   ========================================================== */
+
+:root {
+    /* Colours */
+    --color-bg: #111111;
+    --color-bg-secondary: #1A1A1A;
+    --color-accent: #90AE8E;
+    --color-accent-hover: #ABC5A9;
+    --color-text: #F5F5F0;
+    --color-text-muted: #B0B0AA;
+    --color-border: #2A2A2A;
+
+    /* Fonts */
+    --font-heading: "Playfair Display", Georgia, serif;
+    --font-body: "DM Sans", system-ui, sans-serif;
+    --font-mono: monospace;
+
+    /* Font sizes */
+    --text-nav: 0.875rem;
+    --text-logo: 1.625rem;
+    --text-body: 0.9375rem;
+    --text-small: 0.875rem;
+    --text-section-heading: 1.25rem;
+
+    /* Layout */
+    --container-max-width: 64rem;
+    --container-padding: 1.25rem;
+
+    /* Navigation spacing */
+    --nav-gap: 0.5rem;
+    --nav-logo-space: 0.625rem;
+}
+
+/* ==========================================================
+   2. RESET
+   ========================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+/* ==========================================================
+   3. GLOBAL TYPOGRAPHY
+   ========================================================== */
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: var(--text-section-heading);
+}
+
+a {
+    color: var(--color-accent);
+}
+
+a:hover {
+    color: var(--color-accent-hover);
+}
+
+/* ==========================================================
+   4. LAYOUT
+   ========================================================== */
+
+.container {
+    width: 100%;
+    max-width: var(--container-max-width);
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+}
+
+/* ==========================================================
+   5. NAVIGATION
+   ========================================================== */
+
+.site-header {
+    width: 100%;
+    background-color: transparent;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 1.5rem 0.5rem;
+
+    gap: var(--nav-gap);
+}
+
+.nav__links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--nav-gap);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav__link {
+    display: block;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-nav);
+    font-weight: 400;
+
+    text-decoration: none;
+    white-space: nowrap;
+    padding-block: 0.875rem;
+
+    transition: color 0.2s ease;
+}
+
+.nav__link:hover,
+.nav__link[aria-current="page"] {
+    color: var(--color-accent);
+}
+
+.nav__logo {
+    flex-shrink: 0;
+
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: var(--text-logo);
+    font-weight: 700;
+    font-style: italic;
+
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav__logo:hover {
+    color: var(--color-accent-hover);
+}
+
+.nav__link:focus-visible,
+.nav__logo:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* ==========================================================
+   6. RESPONSIVE NAVIGATION
+   ========================================================== */
+
+/* Mobile navigation */
+@media (max-width: 767px) {
+    .nav {
+        --text-nav: clamp(0.875rem, 4vw, 1rem);
+        --text-logo: clamp(1.375rem, 6vw, 1.625rem);
+        --nav-gap: 0;
+
+        width: 100%;
+        max-width: 100%;
+        padding: 1.5rem 1rem;
+        justify-content: space-between;
+    }
+
+    .nav__links {
+        display: contents;
+    }
+}
+/* Desktop */
+@media (min-width: 768px) {
+    .nav {
+        --text-nav: 1rem;
+        --text-logo: 1.875rem;
+        --nav-gap: 2rem;
+    }
+
+    :root {
+        --text-body: 1rem;
+        --text-section-heading: 1.5rem;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .nav__link,
+    .nav__logo {
+        transition: none;
+    }
+}
+
+/* ==========================================================
+   7. ENTRANCE REVEAL ANIMATION
+   ========================================================== */
+
+.entrance-reveal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    pointer-events: none;
+}
+
+.entrance-reveal.is-active {
+    display: flex;
+}
+
+.reveal-bar {
+    flex: 1;
+    background-color: var(--color-accent);
+    transform-origin: top;
+}
+
+.entrance-reveal.is-active .reveal-bar {
+    animation: reveal 1s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes reveal {
+    from {
+        transform: scaleY(1);
+    }
+
+    to {
+        transform: scaleY(0);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .entrance-reveal.is-active {
+        display: none;
+    }
+}
