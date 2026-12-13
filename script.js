@@ -307,3 +307,19 @@ if (gamePreview &&
 
 }
 
+const avatarTrigger = document.querySelector("#avatar-trigger");
+
+if (avatarTrigger) {
+    avatarTrigger.addEventListener("click", () => {
+        const active = avatarTrigger.classList.toggle("is-active");
+
+        avatarTrigger.setAttribute("aria-pressed", String(active));
+    });
+
+    avatarTrigger.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse") {
+            avatarTrigger.classList.remove("is-active");
+            avatarTrigger.setAttribute("aria-pressed", "false");
+        }
+    });
+}

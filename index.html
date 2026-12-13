@@ -40,7 +40,7 @@
             </button>
             <ul class="nav__links nav__links--right">
                 <li><a class="nav__link" href="#resume">résumé</a></li>
-                <li><a class="nav__link" href="#contact">contact</a></li>
+                <li><a class="nav__link" href="./contact/index.html">contact</a></li>
             </ul>
         </nav>
     </header>
@@ -64,9 +64,83 @@
 
                 </svg>
 
-                <div class="hero__avatar">
-                    <span>RK</span>
-                </div>
+                <button class="hero__avatar" id="avatar-trigger" type="button" aria-label="Toggle sunglasses"
+                    aria-pressed="false">
+
+                    <div class="avatar__head">
+
+                        <img src="assets/images/me.png" alt="Rudransh's 3D avatar">
+
+                        <svg class="avatar__glasses" viewBox="0 0 1248 1248" aria-hidden="true">
+
+                            <defs>
+                                <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#383838" />
+                                    <stop offset="100%" stop-color="#080808" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Side arm -->
+                            <path d="M730 606 Q795 605 820 623
+                                 L839 659 L816 670 L735 652 Z" fill="#292929" />
+
+                            <!-- Main frame and bridge -->
+                            <path d="M340 616
+                                 Q380 599 465 610
+                                 Q495 611 510 625
+                                 Q532 632 552 618
+                                 Q575 600 655 600
+                                 Q720 595 751 610
+                                 L738 677
+                                 Q730 720 698 726
+                                 L592 728
+                                 Q565 726 553 693
+                                 L541 670
+                                 Q528 656 513 670
+                                 L492 712
+                                 Q482 729 450 730
+                                 L391 727
+                                 Q361 725 351 689
+                                 L335 641
+                                 Q330 624 340 616 Z" fill="url(#frame)" />
+
+                            <!-- Left lens -->
+                            <path d="M350 625
+                                 Q403 608 479 621
+                                 Q501 624 500 641
+                                 L482 699
+                                 Q476 716 449 717
+                                 L394 714
+                                 Q370 713 363 686 Z" fill="#0B0B0B" stroke="#444444" stroke-width="3" />
+
+                            <!-- Right lens -->
+                            <path d="M560 626
+                                 Q620 606 718 609
+                                 Q739 610 734 632
+                                 L718 688
+                                 Q712 710 688 713
+                                 L594 715
+                                 Q575 714 569 693
+                                 L552 647
+                                 Q548 634 560 626 Z" fill="#0B0B0B" stroke="#333333" stroke-width="3" />
+
+                        </svg>
+
+                        <g fill="#111111" stroke="#333333" stroke-width="3">
+
+                            <rect x="5" y="10" width="72" height="42" rx="9" />
+
+                            <rect x="96" y="8" width="98" height="46" rx="9" />
+
+                            <path d="M77 22 Q86 15 96 22" fill="none" stroke-width="6" />
+
+                        </g>
+
+                        </svg>
+
+                    </div>
+
+                </button>
 
             </div>
 
