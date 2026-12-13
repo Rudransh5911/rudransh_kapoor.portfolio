@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Site Zero — Rudransh Kapoor</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="nav" aria-label="Main">
+
+            <ul class="nav__links nav__links--left">
+                <li><a class="nav__link" href="../../index.html">home</a></li>
+                <li><a class="nav__link" href="../../about/">about</a></li>
+            </ul>
+
+            <a class="nav__logo" href="../../index.html">rudy.</a>
+
+            <ul class="nav__links nav__links--right">
+                <li><a class="nav__link" href="../../resume/">résumé</a></li>
+                <li><a class="nav__link" href="../../contact/">contact</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main class="case-study">
+
+        <section class="case-study__hero">
+
+            <h1>Site Zero<span>.</span></h1>
+
+            <button class="case-study__live" id="play-game" type="button">
+                Play browser demo ↗
+            </button>
+
+            <p class="case-study__date">
+                First term project — 2026
+            </p>
+
+            <div class="case-study__tech">
+                <span>Python</span>
+                <span>doctest</span>
+                <span>pytest</span>
+            </div>
+
+        </section>
+
+        <section class="case-study__content">
+
+            <p>
+                Site Zero is a terminal-based survival
+                adventure we built during our first
+                term at BCIT.
+            </p>
+
+            <p>
+                Stranded on Komodo Island after a
+                helicopter crash, the player must
+                explore the island, defeat monsters
+                and find an escape boat to rescue
+                an injured doctor.
+            </p>
+
+        </section>
+        <section class="case-study__content">
+
+            <h2>behind the build.</h2>
+
+            <p>
+                My contributions focused on designing the
+                player and room structures, implementing
+                combat mechanics, player progression and
+                section-based restrictions.
+            </p>
+
+            <h2>what i learned.</h2>
+
+            <p>
+                Site Zero helped me understand how individual
+                Python functions work together to build a
+                complete application. It also gave me practical
+                experience with testing, debugging and
+                collaborative development.
+            </p>
+
+            <h2>bringing it to the web.</h2>
+
+            <p>
+                I adapted the original Python game into an
+                interactive browser demo using JavaScript,
+                allowing visitors to experience the gameplay
+                directly through my portfolio.
+            </p>
+
+        </section>
+
+        <div class="case-study__next">
+            <a href="../skillingo/index.html">
+                explore Skillingo ↗
+            </a>
+        </div>
+    </main>
+    <dialog class="game-terminal" id="game-terminal" aria-label="Site Zero game terminal">
+
+        <div class="game-terminal__bar">
+
+            <div class="game-terminal__dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <span>site-zero — browser demo</span>
+
+            <button id="close-game" aria-label="Close terminal">
+                ×
+            </button>
+
+        </div>
+
+        <pre class="game-terminal__output" id="game-output">SITE ZERO
+    
+    Terminal ready.</pre>
+
+        <form class="game-terminal__command" id="game-form">
+            <span>❯</span>
+
+            <input type="text" id="game-input" placeholder="Enter command..." aria-label="Game command"
+                autocomplete="off">
+
+            <button type="submit" aria-label="Submit command">↵</button>
+        </form>
+
+    </dialog>
+    <script src="./terminal.js"></script>
+</body>
+
+</html>

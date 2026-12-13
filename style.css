@@ -899,3 +899,649 @@ html {
     margin-top: 0.75rem !important;
 }
 
+/* ==========================================================
+   PROJECT HIGHLIGHTS
+   ========================================================== */
+
+.projects {
+    padding-block: 3rem;
+}
+
+.projects__subtitle {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    margin: 0.5rem 0 1.5rem;
+}
+
+.projects__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+ /* ==========================================================
+   PROJECT THUMBNAIL ANIMATIONS
+   ========================================================== */
+
+.project__device--first {
+    animation: float-first 6s ease-in-out infinite;
+}
+
+.project__device--second {
+    animation: float-second 6s ease-in-out infinite;
+}
+
+.project__terminal {
+    animation: float-terminal 7s ease-in-out infinite;
+}
+
+.project__cursor {
+    animation: cursor-blink 1s step-end infinite;
+}
+
+/* First device */
+
+@keyframes float-first {
+    0%, 100% {
+        transform: translateY(0) rotate(-12deg);
+    }
+
+    50% {
+        transform: translateY(-1.5rem) rotate(-6deg);
+    }
+}
+
+/* Second device */
+
+@keyframes float-second {
+    0%, 100% {
+        transform: translateY(0) rotate(12deg);
+    }
+
+    50% {
+        transform: translateY(1rem) rotate(5deg);
+    }
+}
+
+/* Site Zero terminal */
+
+@keyframes float-terminal {
+    0%, 100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+
+    50% {
+        transform: translateY(-0.5rem) rotate(2deg);
+    }
+}
+
+/* Terminal cursor */
+
+@keyframes cursor-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .project__device,
+    .project__terminal,
+    .project__cursor {
+        animation: none;
+    }
+}
+
+.project {
+    min-width: 0;
+}
+
+.project__cover {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    text-decoration: none;
+}
+
+/* Skillingo cover */
+
+.project__cover--skillingo {
+    background: radial-gradient(
+        ellipse at bottom,
+        #A2B99B,
+        #DCE5D7
+    );
+}
+
+.project__brand {
+    position: absolute;
+    top: 7%;
+    left: 7%;
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: 700;
+    color: #314B35;
+}
+
+.project__device {
+    position: absolute;
+    width: 42%;
+    height: 85%;
+    background-color: #F1F3EC;
+    border: 5px solid #263B2C;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 12px 25px #00000030;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #314B35;
+    font-size: var(--text-small);
+}
+
+.project__device--first {
+    left: 9%;
+    top: 30%;
+    transform: rotate(-12deg);
+}
+
+.project__device--second {
+    right: 8%;
+    top: 23%;
+    transform: rotate(12deg);
+}
+
+/* Site Zero cover */
+
+.project__cover--site-zero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(
+        ellipse at top left,
+        #B8CCAF,
+        #6B8668
+    );
+}
+
+.project__terminal {
+    width: 85%;
+    background-color: #111111;
+    border: 1px solid #444444;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 16px 30px #00000040;
+    transform: rotate(-4deg);
+}
+
+.project__terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.65rem;
+    background-color: #292929;
+}
+
+.project__terminal-bar span {
+    width: 0.45rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: #90AE8E;
+}
+
+.project__terminal-bar span:first-child {
+    background-color: #E47770;
+}
+
+.project__terminal-bar span:nth-child(2) {
+    background-color: #D9B76C;
+}
+
+.project__terminal-body {
+    padding: 1rem;
+    font-family: var(--font-mono);
+    color: var(--color-accent);
+    font-size: clamp(0.65rem, 1.5vw, 0.85rem);
+}
+
+.project__terminal-body h3 {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    letter-spacing: 0.15rem;
+    margin: 0 0 0.75rem;
+}
+
+.project__terminal-body p {
+    margin: 0.35rem 0;
+}
+
+/* Project information */
+
+.project__details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+}
+
+.project__details h3 {
+    font-size: var(--text-body);
+    font-weight: 500;
+    margin: 0;
+}
+
+.project__details a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+.project__meta {
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+    margin: 0.25rem 0 0;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 767px) {
+    .projects__grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+/* Project hover interaction */
+
+.project__device,
+.project__terminal {
+    transition: scale 0.5s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .project__cover:hover .project__device {
+        scale: 1.08;
+    }
+
+    .project__cover:hover .project__terminal {
+        scale: 1.08;
+    }
+
+    .project__details a {
+        transition: transform 0.3s ease;
+    }
+
+    .project:hover .project__details a {
+        transform: translate(3px, -3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project__device,
+    .project__terminal,
+    .project__details a {
+        transition: none;
+    }
+
+    .project__cover:hover .project__device,
+    .project__cover:hover .project__terminal {
+        scale: 1;
+    }
+
+    .project:hover .project__details a {
+        transform: none;
+    }
+}
+
+#game-preview {
+    min-height: 3em;
+}
+
+.project__device img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.projects__grid {
+    max-width: 48rem;
+    margin-inline: auto;
+}
+
+.project__cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+}
+
+.project__device {
+    width: 36%;
+    height: auto;
+    aspect-ratio: 9 / 19;
+}
+
+.project__device img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+@media (max-width: 767px) {
+    .projects__grid {
+        max-width: 24rem;
+    }
+}
+
+/* ==========================================================
+   PROJECT DETAIL PAGES
+   ========================================================== */
+
+.case-study {
+    width: 100%;
+    max-width: 48rem;
+    margin-inline: auto;
+    padding: 0 1.25rem 4rem;
+}
+
+.case-study__hero {
+    text-align: center;
+    padding-block: 4rem 2rem;
+}
+
+.case-study__hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 9vw, 5rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    margin: 0 0 1rem;
+    animation: project-title-reveal 1.2s ease both;
+}
+
+.case-study__hero h1 span {
+    color: var(--color-accent);
+}
+
+.case-study__live {
+    color: var(--color-accent);
+    font-size: var(--text-small);
+    text-decoration: none;
+}
+
+.case-study__live:hover {
+    text-decoration: underline;
+}
+
+.case-study__date {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    margin: 1rem 0 1.5rem;
+}
+
+/* Rounded sage technology pills */
+
+.case-study__tech {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+}
+
+.case-study__tech span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+
+    background: linear-gradient(
+        180deg,
+        #B3BFAA,
+        #C2CFB8
+    );
+
+    border: 1px solid #7D9076;
+
+    box-shadow:
+        inset 0 2px 1px #E3EBDCBB,
+        inset 0 -3px 5px #DCEBD2AA,
+        inset 2px 0 3px #DCEBD266,
+        inset -2px 0 3px #DCEBD266;
+
+    color: #243B24;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: background 0.25s ease;
+}
+
+.case-study__tech span:hover {
+    background: #DCE5D7;
+}
+
+/* Project description */
+
+.case-study__content {
+    max-width: 38rem;
+    margin: 1.5rem auto 0;
+}
+
+.case-study__content p {
+    color: var(--color-text-muted);
+    font-size: var(--text-body);
+    line-height: 1.9;
+    margin-bottom: 1.25rem;
+}
+
+/* Title entrance */
+
+@keyframes project-title-reveal {
+    from {
+        opacity: 0;
+        filter: blur(9px);
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .case-study__hero h1 {
+        animation: none;
+    }
+
+    .case-study__tech span {
+        transition: none;
+    }
+}
+
+/* Project screenshot gallery */
+
+.case-study__gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-block: 3rem;
+}
+
+.case-study__gallery figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.case-study__gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 4px solid #2A2A2A;
+    border-radius: 1rem;
+}
+
+.case-study__gallery figcaption {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--color-accent);
+    font-size: var(--text-small);
+    margin-top: 0.75rem;
+}
+
+@media (max-width: 767px) {
+    .case-study__gallery {
+        gap: 0.5rem;
+    }
+
+    .case-study__gallery img {
+        border-width: 2px;
+        border-radius: 0.5rem;
+    }
+}
+
+.case-study__content h2 {
+    font-family: var(--font-heading);
+    font-size: var(--text-section-heading);
+    font-weight: 500;
+    margin: 2.5rem 0 1rem;
+}
+
+.case-study__next {
+    max-width: 38rem;
+    margin: 3rem auto 0;
+    text-align: right;
+}
+
+.case-study__next a {
+    color: var(--color-accent);
+    font-size: var(--text-small);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.case-study__next a:hover {
+    color: var(--color-text);
+}
+
+button.case-study__live {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-family: var(--font-body);
+    cursor: pointer;
+}
+
+/* SITE ZERO TERMINAL */
+
+.game-terminal {
+    width: min(92%, 40rem);
+    max-height: 85dvh;
+    padding: 0;
+    background: #111111;
+    color: var(--color-accent);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 20px 60px #00000080;
+    overflow: hidden;
+}
+
+.game-terminal::backdrop {
+    background: #00000099;
+    backdrop-filter: blur(5px);
+}
+
+.game-terminal__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: #252525;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+.game-terminal__dots {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.game-terminal__dots span {
+    width: 0.6rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #90AE8E;
+}
+
+.game-terminal__dots span:first-child {
+    background: #E47770;
+}
+
+.game-terminal__dots span:nth-child(2) {
+    background: #D9B76C;
+}
+
+.game-terminal__output {
+    height: min(22rem, 45dvh);
+    overflow-y: auto;
+    padding: 1.25rem;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.game-terminal__command {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: #1A1A1A;
+    border-top: 1px solid var(--color-border);
+}
+
+.game-terminal__command input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+}
+
+.game-terminal button {
+    background: transparent;
+    border: none;
+    color: var(--color-accent);
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.game-terminal__output {
+    scrollbar-width: thin;
+    scrollbar-color: #536650 #111111;
+}
+
+.game-terminal__command input:focus {
+    outline: none;
+}
+
+.game-terminal__command:focus-within {
+    box-shadow: inset 0 -2px var(--color-accent);
+}
+
+.game-terminal__output::selection {
+    background: var(--color-accent);
+    color: #111111;
+}

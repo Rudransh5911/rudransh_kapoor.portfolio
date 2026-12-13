@@ -88,79 +88,84 @@
             </p>
 
         </section>
-        <!-- Project highlights -->
         <section class="projects" id="projects">
 
-            <div class="projects__header">
-                <h2>selected projects.</h2>
+            <h2 class="section__heading">highlights.</h2>
 
-                <div class="projects__controls">
-                    <button id="prev-project" type="button" aria-label="Previous project">
-                        <i data-lucide="chevron-left"></i>
-                    </button>
+            <p class="projects__subtitle">
+                a glimpse of what i've been building.
+            </p>
 
-                    <button id="next-project" type="button" aria-label="Next project">
-                        <i data-lucide="chevron-right"></i>
-                    </button>
-                </div>
-            </div>
+            <div class="projects__grid">
 
-            <div class="projects__carousel">
+                <!-- Skillingo -->
+                <article class="project">
 
-                <!-- Project 1 -->
-                <article class="project-card">
+                    <a href="./projects/skillingo/index.html" class="project__cover project__cover--skillingo">
 
-                    <div class="project-card__image">
-                        <i data-lucide="monitor-smartphone"></i>
-                        <span>Project preview</span>
-                    </div>
+                        <span class="project__brand">skillingo.</span>
 
-                    <div class="project-card__content">
+                        <div class="project__device project__device--first">
+                            <img src="assets/images/skillingo-explore.png" alt="Skillingo skills exploration">
+                        </div>
+
+                        <div class="project__device project__device--second">
+                            <img src="assets/images/skillingo-progress.png" alt="Skillingo learning progress">
+                        </div>
+
+                    </a>
+
+                    <div class="project__details">
                         <h3>Skillingo</h3>
-
-                        <p>A web application for learning essential
-                            everyday life skills.</p>
-
-                        <div class="project-card__tags">
-                            <span>JavaScript</span>
-                            <span>HTML</span>
-                            <span>Firebase</span>
-                            <span>Firestore</span>
-                        </div>
+                        <a href="./projects/skillingo/index.html" aria-label="Explore Skillingo">↗</a>
                     </div>
+
+                    <p class="project__meta">
+                        Team project · Web application
+                    </p>
 
                 </article>
 
-                <!-- Project 2 -->
-                <article class="project-card">
+                <!-- Site Zero -->
+                <article class="project">
 
-                    <div class="project-card__image">
-                        <i data-lucide="terminal"></i>
-                        <span>Project preview</span>
-                    </div>
+                    <a href="./projects/site-zero/index.html" class="project__cover project__cover--site-zero">
 
-                    <div class="project-card__content">
+                        <div class="project__terminal">
+
+                            <div class="project__terminal-bar">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <div class="project__terminal-body">
+                                <h3>SITE ZERO</h3>
+                                <p>$ python game.py</p>
+                                <p>Player: Ghost</p>
+                                <p id="game-preview">Exploring the island...</p>
+                                <p>❯ <span class="project__cursor">▌</span></p>
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                    <div class="project__details">
                         <h3>Site Zero</h3>
-
-                        <p>A Python-based survival adventure game
-                            featuring exploration and combat.</p>
-
-                        <div class="project-card__tags">
-                            <span>Python</span>
-                            <span>JSON</span>
-                            <span>pytest</span>
-                        </div>
+                        <a href="./projects/site-zero/index.html" aria-label="Explore Site Zero">↗</a>
                     </div>
+
+                    <p class="project__meta">
+                        Team project · Python game
+                    </p>
 
                 </article>
 
-            </div>
-
-            <div class="projects__counter" aria-live="polite">
-                <span id="current-project">01</span> / 02
             </div>
 
         </section>
+
         <section class="skills" id="skills">
 
             <h2 class="section__heading">skills.</h2>
