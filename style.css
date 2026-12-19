@@ -1879,17 +1879,16 @@ button.case-study__live {
 
 /* Desktop hover */
 
-@media (hover: hover) and (pointer: fine) {
-    .hero__avatar:hover .avatar__head {
-        transform: translateY(-3%) rotate(-5deg) scale(1.12);
-    }
+/* Avatar hover */
 
-    .hero__avatar:hover .avatar__glasses {
-        opacity: 1;
-        transform: translateY(1%);
-    }
+.hero__avatar:hover .avatar__head {
+    transform: translateY(-3%) rotate(-5deg) scale(1.12);
 }
 
+.hero__avatar:hover .avatar__glasses {
+    opacity: 1;
+    transform: translateY(1%);
+}
 /* Mobile tap */
 
 .hero__avatar.is-active .avatar__head {
@@ -1928,3 +1927,92 @@ button.case-study__live {
         padding-bottom: 2rem;
     }
 }
+
+
+
+/* KITCHENFLOW ANIMATED THUMBNAIL */
+
+.project__cover--kitchenflow {
+    background-color: #FAF9F6;
+    overflow: hidden;
+}
+
+.kitchenflow-preview {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    pointer-events: none;
+    transition: transform 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .project__cover--kitchenflow:hover .kitchenflow-preview {
+        transform: scale(1.05);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kitchenflow-preview {
+        transition: none;
+    }
+}
+
+
+/* SITE ZERO RETRO ANIMATED THUMBNAIL */
+
+.project__cover--site-zero-retro {
+    background-color: #171c16;
+    overflow: hidden;
+}
+
+.site-zero-preview {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    pointer-events: none;
+    transition: transform 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .project__cover--site-zero-retro:hover .site-zero-preview {
+        transform: scale(1.05);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-zero-preview {
+        transition: none;
+    }
+}
+
+
+/* SKILLINGO ANIMATED THUMBNAIL */
+
+.project__cover--skillingo-animated {
+    background-color: #F5F3FF;
+    overflow: hidden;
+}
+
+.skillingo-preview {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    pointer-events: none;
+    transition: transform 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .project__cover--skillingo-animated:hover .skillingo-preview {
+        transform: scale(1.05);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skillingo-preview {
+        transition: none;
+    }
+}
+

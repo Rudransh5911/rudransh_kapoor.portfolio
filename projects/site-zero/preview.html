@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Site Zero — Retro Preview</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body {
+            display: grid;
+            place-items: center;
+            background: #171c16;
+        }
+
+        canvas {
+            display: block;
+            width: min(100vw, 160vh);
+            aspect-ratio: 16 / 10;
+            image-rendering: pixelated;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <canvas id="game-preview" width="320" height="200" role="img"
+        aria-label="Retro pixel-art interpretation of Site Zero">
+    </canvas>
+
+    <script>
+
+        /* 1. CANVAS SETUP */
+
+        const canvas = document.getElementById("game-preview");
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.imageSmoothingEnabled = false;
+
+        const duration = 10;
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+
+        /* 2. DRAWING UTILITIES */
+
+        function rect(x, y, width, height, color) {
+
+            ctx.fillStyle = color;
+
+            ctx.fillRect(
+                Math.floor(x),
+                Math.floor(y),
+                width,
+                height
+            );
+
+        }
+
+
+        function text(value, x, y, size, color, align = "left") {
+
+            ctx.font = `bold ${size}px monospace`;
+
+            ctx.textAlign = align;
+
+            ctx.fillStyle = "#0c100c";
+
+            ctx.fillText(value, x + 1, y + 1);
+
+            ctx.fillStyle = color;
+
+            ctx.fillText(value, x, y);
+
+        }
+
+
+        function hash(number) {
+
+            return (
+                (Math.sin(number * 127.1 + 311.7)
+                    * 43758.5453) % 1 + 1
+            ) % 1;
+
+        }
+
+
+        /* 3. PIXEL SPRITE RENDERER */
+
+        function sprite(rows, palette, x, y, scale = 2) {
+
+            rows.forEach((row, rowIndex) => {
+
+                [...row].forEach((pixel, columnIndex) => {
+
+                    if (palette[pixel]) {
+
+                        rect(
+                            x + columnIndex * scale,
+                            y + rowIndex * scale,
+                            scale,
+                            scale,
+                            palette[pixel]
+                        );
+
+                    }
+
+                });
+
+            });
+
+        }
+
+
+        /* 4. SOLDIER SPRITES */
+
+        const soldier = [
+
+            "....hhhh....",
+            "...hhhhhh...",
+            "..dddddddd..",
+            "....ssds....",
+            "....ssss....",
+            "...ggggg....",
+            "..ggvvggs...",
+            "..ggvvssss..",
+            "..ggvvdddddd",
+            "..ggggg.dd..",
+            "...gggg.....",
+            "...gg.gg....",
+            "...gg.gg....",
+            "...dd.dd....",
+            "..ddd.ddd..."
+
+        ];
+
+
+        const walking = [
+
+            "....hhhh....",
+            "...hhhhhh...",
+            "..dddddddd..",
+            "....ssds....",
+            "....ssss....",
+            "...ggggg....",
+            "..ggvvggs...",
+            "..ggvvssss..",
+            "..ggvvdddddd",
+            "..ggggg.dd..",
+            "...gggg.....",
+            "..gg..gg....",
+            "..gg...gg...",
+            ".dd.....dd..",
+            "ddd.....ddd."
+
+        ];
+
+
+        const soldierPalette = {
+
+            h: "#626c42",
+            d: "#20271d",
+            s: "#b79b71",
+            g: "#798052",
+            v: "#414c32"
+
+        };
+
+
+        /* 5. MONSTER SPRITE */
+
+        const monster = [
+
+            "....aaaaaa....",
+            "...aabbaaab...",
+            "..aaaaaaaaaa..",
+            ".aacaaaaacaaa.",
+            ".aaaaaaaaaaaa.",
+            "..aadddddaaa..",
+            "...aaaaaaa....",
+            "..aaaaaaaaa...",
+            ".aaa.aaaa.aaa.",
+            "aaa..aaaa..aaa",
+            "aa...aaaa...aa",
+            "....aa.aa.....",
+            "...aaa.aaa....",
+            "...bb...bb...."
+
+        ];
+
+
+        const monsterPalette = {
+
+            a: "#67724a",
+            b: "#303b27",
+            c: "#e0b36b",
+            d: "#22291d"
+
+        };
+
+
+        /* 6. JUNGLE ENVIRONMENT */
+
+        function tree(x, y, height, color) {
+
+            // Tree trunk.
+
+            rect(x, y, 7, height, "#272b1e");
+
+            rect(x + 2, y, 2, height, "#3a3d29");
+
+
+            // Irregular pixel-art foliage.
+
+            for (let i = 0; i < 12; i++) {
+
+                const offsetX = hash(i + Math.floor(x)) * 37;
+
+                const offsetY = hash(i + 44) * 26;
+
+                rect(
+                    x - 17 + offsetX,
+                    y - 18 + offsetY,
+                    12 + hash(i) * 15,
+                    7 + hash(i + 1) * 9,
+                    color
+                );
+
+            }
+
+        }
+
+
+        function jungle(camera) {
+
+            // Distant background.
+
+            rect(0, 0, 320, 200, "#303b31");
+
+            rect(0, 45, 320, 90, "#3b4939");
+
+
+            // Background trees.
+
+            for (let i = -1; i < 14; i++) {
+
+                const x = i * 32 - (camera * 0.2 % 32);
+
+                tree(
+                    x,
+                    36 + hash(i + 10) * 28,
+                    112,
+                    "#28382b"
+                );
+
+            }
+
+
+            // Foreground trees.
+
+            for (let i = -1; i < 9; i++) {
+
+                const x = i * 48 - (camera * 0.55 % 48);
+
+                tree(
+                    x,
+                    17 + hash(i + 50) * 35,
+                    133,
+                    "#1d3024"
+                );
+
+            }
+
+
+            // Ground.
+
+            rect(0, 147, 320, 53, "#504c32");
+
+            rect(0, 146, 320, 4, "#7b7950");
+
+
+            // Ground texture.
+
+            const groundColors = [
+
+                "#393c29",
+                "#6b6241",
+                "#8a7951"
+
+            ];
+
+            for (let i = 0; i < 190; i++) {
+
+                const x =
+                    (hash(i) * 640 - camera % 320 + 640) % 320;
+
+                const y = 151 + hash(i + 999) * 49;
+
+                rect(
+                    x,
+                    y,
+                    2 + hash(i + 32) * 5,
+                    1 + hash(i + 11) * 3,
+                    groundColors[i % 3]
+                );
+
+            }
+
+
+            // Grass.
+
+            for (let i = 0; i < 20; i++) {
+
+                const x = (i * 47 - camera % 47 + 320) % 320;
+
+                rect(x, 142, 2, 7, "#647447");
+
+                rect(x - 2, 139, 2, 6, "#475e38");
+
+                rect(x + 3, 137, 2, 8, "#52683c");
+
+            }
+
+        }
+
+
+        /* 7. RETRO HUD */
+
+        function hud(health, level) {
+
+            rect(0, 0, 320, 22, "#151b15");
+
+            text("GHOST", 8, 10, 8, "#c1c6a1");
+
+
+            // Health bar.
+
+            rect(8, 14, 68, 4, "#573a2c");
+
+            rect(8, 14, 68 * health, 4, "#83955d");
+
+
+            // Level and location.
+
+            text(
+                "LV " + level,
+                89,
+                15,
+                9,
+                "#b7bf91"
+            );
+
+            text(
+                "SECTOR 0" + level,
+                310,
+                15,
+                9,
+                "#b7bf91",
+                "right"
+            );
+
+        }
+
+
+        /* 8. TITLE SCREEN */
+
+        function titleScreen(time) {
+
+            rect(0, 0, 320, 200, "rgba(9,14,9,.6)");
+
+            text(
+                "SITE ZERO",
+                160, 81, 36,
+                "#c2c9a2",
+                "center"
+            );
+
+            text(
+                "KOMODO ISLAND",
+                160, 102, 11,
+                "#9b9d79",
+                "center"
+            );
+
+            if (Math.floor(time * 5) % 2 === 0) {
+
+                text(
+                    "PRESS START",
+                    160, 166, 9,
+                    "#c1c6a1",
+                    "center"
+                );
+
+            }
+
+        }
+
+
+        /* 9. EXPLORATION SCENE */
+
+        function exploration(time) {
+
+            hud(1, 1);
+
+            const step = Math.floor(time * 9) % 2;
+
+            sprite(
+                step ? walking : soldier,
+                soldierPalette,
+                73,
+                116 + step
+            );
+
+            text(
+                "FIND THE DOCTOR",
+                160, 35, 9,
+                "#c2c9a2",
+                "center"
+            );
+
+
+            // Monster enters the scene.
+
+            if (time > 3.2) {
+
+                sprite(
+                    monster,
+                    monsterPalette,
+                    280 - (time - 3.2) * 50,
+                    119
+                );
+
+            }
+
+        }
+
+
+        /* 10. COMBAT SCENE */
+
+        function combat(time) {
+
+            const fightTime = time - 4;
+
+            const health = fightTime > 1.2 ? 0.5 : 1;
+
+            const level = fightTime > 2.3 ? 2 : 1;
+
+            hud(health, level);
+
+            sprite(soldier, soldierPalette, 74, 116);
+
+
+            // Monster approaches the soldier.
+
+            if (fightTime < 2.3) {
+
+                const monsterX = 237 - fightTime * 37;
+
+                sprite(
+                    monster,
+                    monsterPalette,
+                    monsterX,
+                    119
+                );
+
+
+                // Monster health.
+
+                rect(monsterX, 112, 28, 3, "#4c3025");
+
+                rect(
+                    monsterX,
+                    112,
+                    28 * Math.max(0, 1 - fightTime / 2.3),
+                    3,
+                    "#ae7856"
+                );
+
+
+                // Retro combat effects.
+
+                if (
+                    fightTime > 0.9 &&
+                    fightTime < 2.1 &&
+                    Math.floor(time * 18) % 2
+                ) {
+
+                    rect(98, 130, 7, 3, "#e9bd69");
+
+                    rect(101, 127, 3, 9, "#e6a04b");
+
+                    rect(
+                        118 + (fightTime * 90 % 65),
+                        131,
+                        7,
+                        1,
+                        "#cdbd81"
+                    );
+
+                }
+
+            } else {
+
+                text(
+                    "LEVEL UP",
+                    110, 105, 12,
+                    "#c4c88c"
+                );
+
+                rect(156, 144, 27, 5, "#4b5232");
+
+            }
+
+
+            // Damage flash.
+
+            if (fightTime > 1.2 && fightTime < 1.35) {
+
+                rect(
+                    0, 22, 320, 178,
+                    "rgba(139,50,28,.25)"
+                );
+
+            }
+
+        }
+
+
+        /* 11. RESCUE AND ESCAPE */
+
+        function escape(time) {
+
+            const escapeTime = time - 6.8;
+
+
+            // Water.
+
+            rect(232, 22, 88, 178, "#344e4b");
+
+            for (let i = 0; i < 35; i++) {
+
+                rect(
+                    239 + hash(i) * 72,
+                    28 + hash(i + 20) * 170,
+                    7,
+                    1,
+                    "#526a5b"
+                );
+
+            }
+
+
+            // Escape boat.
+
+            rect(225, 123, 73, 20, "#6a6040");
+
+            rect(242, 127, 48, 4, "#9b8b5a");
+
+
+            // Soldier approaches the boat.
+
+            sprite(
+                Math.floor(time * 9) % 2
+                    ? walking
+                    : soldier,
+                soldierPalette,
+                75 + escapeTime * 66,
+                116
+            );
+
+
+            // Doctor.
+
+            sprite(
+
+                soldier,
+
+                {
+                    ...soldierPalette,
+                    g: "#c3c0a5",
+                    v: "#999c86",
+                    h: "#605c49"
+                },
+
+                185,
+                116
+
+            );
+
+            hud(0.5, 2);
+
+            text(
+                "ESCAPE ROUTE FOUND",
+                160, 35, 9,
+                "#c2c9a2",
+                "center"
+            );
+
+        }
+
+
+        /* 12. MISSION COMPLETE */
+
+        function missionComplete() {
+
+            rect(
+                0, 0, 320, 200,
+                "rgba(10,16,10,.88)"
+            );
+
+            text(
+                "MISSION COMPLETE",
+                160, 87, 22,
+                "#c4cba1",
+                "center"
+            );
+
+            text(
+                "SITE ZERO",
+                160, 114, 12,
+                "#8a9d75",
+                "center"
+            );
+
+            text(
+                "A PYTHON SURVIVAL GAME",
+                160, 170, 8,
+                "#8a9d75",
+                "center"
+            );
+
+        }
+
+
+        /* 13. CRT SCREEN TEXTURE */
+
+        function retroEffects(time) {
+
+            // Horizontal scanlines.
+
+            for (let y = 0; y < 200; y += 2) {
+
+                rect(
+                    0, y, 320, 1,
+                    "rgba(0,0,0,.12)"
+                );
+
+            }
+
+
+            // Subtle film grain.
+
+            for (let i = 0; i < 75; i++) {
+
+                rect(
+                    hash(i + Math.floor(time * 8)) * 320,
+                    hash(i + 444) * 200,
+                    1,
+                    1,
+                    "rgba(0,0,0,.16)"
+                );
+
+            }
+
+        }
+
+
+        /* 14. MAIN ANIMATION LOOP */
+
+        const start = performance.now();
+
+        function animate(timestamp) {
+
+            const time =
+                ((timestamp - start) / 1000) % duration;
+
+            const camera = time < 4
+                ? time * 48
+                : 192;
+
+
+            // Draw the environment.
+
+            jungle(camera);
+
+
+            // Play each scene.
+
+            if (time < 1.2) {
+
+                titleScreen(time);
+
+            } else if (time < 4) {
+
+                exploration(time);
+
+            } else if (time < 6.8) {
+
+                combat(time);
+
+            } else if (time < 8.7) {
+
+                escape(time);
+
+            } else {
+
+                missionComplete();
+
+            }
+
+
+            // Apply retro texture.
+
+            retroEffects(time);
+
+
+            // Continue the loop.
+
+            requestAnimationFrame(animate);
+
+        }
+
+
+        /* 15. START */
+
+        if (reducedMotion) {
+
+            jungle(0);
+
+            titleScreen(0);
+
+            retroEffects(0);
+
+        } else {
+
+            requestAnimationFrame(animate);
+
+        }
+
+    </script>
+
+</body>
+
+</html>

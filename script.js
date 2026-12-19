@@ -232,26 +232,7 @@ gravityTrigger?.addEventListener("click", function () {
 
 const gamePreview = document.querySelector("#game-preview");
 
-const gameMessages = [
-    "Exploring the island...",
-    "Coconut discovered.",
-    "Monster encountered!",
-    "Monster defeated.",
-    "Searching for the boat...",
-    "Escape boat discovered!"
-];
 
-let messageIndex = 0;
-
-if (gamePreview &&
-    !reducedMotion.matches) {
-
-    setInterval(function () {
-        messageIndex = (messageIndex + 1) % gameMessages.length;
-        gamePreview.textContent = gameMessages[messageIndex];
-    }, 2000);
-
-}
 
 const avatarTrigger = document.querySelector("#avatar-trigger");
 

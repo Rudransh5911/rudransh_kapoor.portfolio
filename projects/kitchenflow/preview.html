@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KitchenFlow — Animated Preview</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* 1. DESIGN VARIABLES */
+
+        :root {
+            --background: #FAF9F6;
+            --primary: #B94B35;
+            --dark: #181818;
+            --surface: #EAE6DE;
+            --white: #FFFFFF;
+            --muted: #706B64;
+            --border: #DEDAD2;
+            --success: #477A53;
+
+            --duration: 10s;
+            --font: "Manrope", Arial, sans-serif;
+        }
+
+        /* 2. BASE STYLES */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--dark);
+            font-family: var(--font);
+            display: grid;
+            place-items: center;
+        }
+
+        .stage {
+            position: relative;
+            width: min(100vw, 160vh);
+            aspect-ratio: 16 / 10;
+            container-type: inline-size;
+            overflow: hidden;
+            background: var(--background);
+        }
+
+        .scene {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            padding: 5cqw;
+            background: var(--background);
+            will-change: transform, opacity;
+        }
+
+        .accent {
+            color: var(--primary);
+        }
+
+        .subtitle {
+            font-size: 2.4cqw;
+            color: var(--muted);
+        }
+
+        .eyebrow {
+            font-size: 1.6cqw;
+            letter-spacing: 0.15cqw;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 4.8cqw;
+            letter-spacing: -0.2cqw;
+            margin: 1.2cqw 0 2.5cqw;
+        }
+
+        /* 3. BRAND INTRODUCTION */
+
+        .brand {
+            display: grid;
+            place-content: center;
+            text-align: center;
+            animation: brand-reveal var(--duration) infinite;
+        }
+
+        .brand strong {
+            font-size: 9cqw;
+            letter-spacing: -0.6cqw;
+            font-weight: 800;
+        }
+
+        /* 4. DASHBOARD */
+
+        .dashboard {
+            animation: dashboard-reveal var(--duration) infinite;
+        }
+
+        .workspace-name {
+            font-size: 2.5cqw;
+            font-weight: 800;
+        }
+
+        .revenue {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3.5cqw;
+            border-radius: 2.5cqw;
+        }
+
+        .revenue small {
+            font-size: 1.8cqw;
+            color: #BBBBBB;
+        }
+
+        .money {
+            font-size: 8cqw;
+            letter-spacing: -0.3cqw;
+            font-weight: 800;
+        }
+
+        .metrics {
+            display: flex;
+            gap: 15cqw;
+            border-top: 1px solid #444444;
+            margin-top: 1.5cqw;
+            padding-top: 1.5cqw;
+        }
+
+        .metrics b {
+            display: block;
+            font-size: 3.5cqw;
+        }
+
+        /* 5. QUICK ORDER */
+
+        .menu {
+            animation: menu-reveal var(--duration) infinite;
+        }
+
+        .dish-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5cqw;
+        }
+
+        .dish {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 2.1cqw;
+            border-radius: 1.6cqw;
+            font-size: 2.5cqw;
+            font-weight: 800;
+            animation: dish-reveal var(--duration) infinite;
+        }
+
+        .dish:nth-child(2) {
+            animation-delay: 0.08s;
+        }
+
+        .dish:nth-child(3) {
+            animation-delay: 0.16s;
+        }
+
+        .dish:nth-child(4) {
+            animation-delay: 0.24s;
+        }
+
+        .price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.2cqw;
+            font-size: 2cqw;
+        }
+
+        .quantity {
+            background: var(--dark);
+            color: var(--white);
+            padding: 0.5cqw 1.3cqw;
+            border-radius: 5cqw;
+            font-size: 2cqw;
+            white-space: nowrap;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--surface);
+            border-radius: 1.3cqw;
+            padding: 1.5cqw;
+            margin-top: 1.5cqw;
+            font-size: 2cqw;
+        }
+
+        .button {
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 1.2cqw;
+            padding: 1.5cqw;
+            text-align: center;
+            font-weight: 700;
+            font-size: 2.2cqw;
+            margin-top: 1.2cqw;
+            transition: transform 0.12s ease;
+        }
+
+        /* 6. ACTIVE ORDER */
+
+        .order {
+            display: grid;
+            place-items: center;
+            background: var(--surface);
+            animation: order-reveal var(--duration) infinite;
+        }
+
+        .ticket {
+            width: 75%;
+            padding: 3cqw;
+            background: var(--white);
+            border-radius: 2.5cqw;
+            box-shadow: 0 2cqw 6cqw #18181818;
+        }
+
+        .line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 2.2cqw;
+            margin: 1.6cqw 0;
+        }
+
+        .status {
+            color: var(--primary);
+            font-size: 1.8cqw;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        /* 7. ORDER COMPLETION */
+
+        .completed {
+            display: grid;
+            place-content: center;
+            text-align: center;
+            background: var(--dark);
+            color: var(--white);
+            animation: completed-reveal var(--duration) infinite;
+        }
+
+        .checkmark {
+            width: 10cqw;
+            height: 10cqw;
+            border-radius: 50%;
+            background: var(--success);
+            display: grid;
+            place-items: center;
+            font-size: 6cqw;
+            margin: 0 auto 2cqw;
+            animation: checkmark-pop var(--duration) infinite;
+        }
+
+        .completed-title {
+            font-size: 5.5cqw;
+            font-weight: 800;
+        }
+
+        .completed-subtitle {
+            font-size: 2.4cqw;
+            color: #BBBBBB;
+            margin-top: 1cqw;
+        }
+
+        /* 8. FINAL REVENUE */
+
+        .final {
+            animation: final-reveal var(--duration) infinite;
+        }
+
+        .success-message {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* 9. FLOATING NAVIGATION */
+
+        .navigation {
+            position: absolute;
+            bottom: 3%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 8cqw;
+            background: var(--dark);
+            color: #BBBBBB;
+            padding: 1.4cqw 3cqw;
+            display: flex;
+            gap: 5cqw;
+            font-size: 1.6cqw;
+            white-space: nowrap;
+        }
+
+        .navigation b {
+            color: var(--white);
+        }
+
+        /* 10. COLOUR WIPE */
+
+        .wipe {
+            position: absolute;
+            inset: 0;
+            background: var(--primary);
+            transform: scaleX(0);
+            animation: colour-wipe var(--duration) infinite;
+            pointer-events: none;
+        }
+
+        /* 11. ANIMATION TIMELINE */
+
+        @keyframes brand-reveal {
+
+            0%,
+            7% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            10%,
+            100% {
+                opacity: 0;
+                transform: scale(1.12);
+            }
+        }
+
+        @keyframes dashboard-reveal {
+
+            0%,
+            8% {
+                opacity: 0;
+                transform: translateY(15%);
+            }
+
+            11%,
+            22% {
+                opacity: 1;
+                transform: none;
+            }
+
+            25%,
+            100% {
+                opacity: 0;
+                transform: scale(1.12);
+            }
+        }
+
+        @keyframes menu-reveal {
+
+            0%,
+            22% {
+                opacity: 0;
+                transform: translateX(20%);
+            }
+
+            25%,
+            49% {
+                opacity: 1;
+                transform: none;
+            }
+
+            52%,
+            100% {
+                opacity: 0;
+                transform: translateX(-20%);
+            }
+        }
+
+        @keyframes dish-reveal {
+
+            0%,
+            23% {
+                transform: translateY(15%);
+                opacity: 0;
+            }
+
+            27%,
+            100% {
+                transform: none;
+                opacity: 1;
+            }
+        }
+
+        @keyframes order-reveal {
+
+            0%,
+            49% {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+
+            52%,
+            65% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            68%,
+            100% {
+                opacity: 0;
+                transform: scale(1.12);
+            }
+        }
+
+        @keyframes completed-reveal {
+
+            0%,
+            65% {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+
+            68%,
+            75% {
+                opacity: 1;
+                transform: none;
+            }
+
+            78%,
+            100% {
+                opacity: 0;
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes checkmark-pop {
+
+            0%,
+            66% {
+                transform: scale(0.2);
+            }
+
+            70% {
+                transform: scale(1.15);
+            }
+
+            72%,
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes final-reveal {
+
+            0%,
+            75% {
+                opacity: 0;
+                transform: translateY(15%);
+            }
+
+            78%,
+            97% {
+                opacity: 1;
+                transform: none;
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.04);
+            }
+        }
+
+        @keyframes colour-wipe {
+
+            0%,
+            7% {
+                transform: scaleX(0);
+                transform-origin: left;
+            }
+
+            9% {
+                transform: scaleX(1);
+                transform-origin: left;
+            }
+
+            9.01% {
+                transform-origin: right;
+            }
+
+            12%,
+            97% {
+                transform: scaleX(0);
+                transform-origin: right;
+            }
+
+            99.9% {
+                transform: scaleX(1);
+                transform-origin: right;
+            }
+
+            100% {
+                transform: scaleX(0);
+                transform-origin: left;
+            }
+        }
+
+        /* 12. REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .scene {
+                opacity: 0;
+            }
+
+            .final {
+                opacity: 1;
+            }
+
+            .wipe {
+                display: none;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="stage" aria-label="KitchenFlow animated product demonstration">
+
+        <!-- SHOT 1: BRAND INTRODUCTION -->
+
+        <section class="scene brand">
+
+            <strong>
+                KitchenFlow<span class="accent">.</span>
+            </strong>
+
+            <div class="subtitle">
+                Good food. Better business.
+            </div>
+
+        </section>
+
+
+        <!-- SHOT 2: DASHBOARD -->
+
+        <section class="scene dashboard">
+
+            <div class="eyebrow">
+                YOUR WORKSPACE
+            </div>
+
+            <div class="workspace-name">
+                The curry house
+            </div>
+
+            <h2>Good day, Chef.</h2>
+
+            <div class="revenue">
+
+                <small>Today's revenue</small>
+
+                <div class="money">$0.00</div>
+
+                <div class="metrics">
+
+                    <div>
+                        <small>Gross profit</small>
+                        <b>$0.00</b>
+                    </div>
+
+                    <div>
+                        <small>Completed orders</small>
+                        <b>0</b>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="navigation">
+
+                <b>⌂ Home</b>
+                <span>Orders</span>
+                <span>Menu</span>
+                <span>History</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- SHOT 3: QUICK ORDER -->
+
+        <section class="scene menu">
+
+            <div class="eyebrow">
+                KITCHENFLOW.
+            </div>
+
+            <h2>Quick order</h2>
+
+            <div class="dish-grid">
+
+                <div class="dish">
+
+                    Butter chicken
+
+                    <div class="price">
+
+                        $100.00
+
+                        <span class="quantity" id="quantity-1">
+                            +
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="dish">
+
+                    Fish tikka
+
+                    <div class="price">
+
+                        $140.00
+
+                        <span class="quantity" id="quantity-2">
+                            +
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="dish">
+
+                    Garlic naan
+
+                    <div class="price">
+
+                        $5.00
+
+                        <span class="quantity" id="quantity-3">
+                            +
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="dish">
+
+                    Paneer tikka
+
+                    <div class="price">
+
+                        $80.00
+
+                        <span class="quantity">
+                            +
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="total">
+
+                <span>Estimated total</span>
+
+                <b id="order-total">$0.00</b>
+
+            </div>
+
+            <div class="button" id="create-order">
+
+                Create order
+
+            </div>
+
+        </section>
+
+
+        <!-- SHOT 4: ACTIVE ORDER -->
+
+        <section class="scene order">
+
+            <div class="ticket">
+
+                <div class="eyebrow">
+                    ACTIVE ORDERS
+                </div>
+
+                <h2>Order #001</h2>
+
+                <div class="status">
+                    ● Received
+                </div>
+
+                <div class="line">
+
+                    <span>1 × Butter chicken</span>
+
+                    <b>$100</b>
+
+                </div>
+
+                <div class="line">
+
+                    <span>1 × Fish tikka</span>
+
+                    <b>$140</b>
+
+                </div>
+
+                <div class="line">
+
+                    <span>2 × Garlic naan</span>
+
+                    <b>$10</b>
+
+                </div>
+
+                <hr>
+
+                <div class="line">
+
+                    <b>Total</b>
+
+                    <b>$250.00</b>
+
+                </div>
+
+                <div class="button">
+
+                    Mark as completed
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SHOT 5: ORDER COMPLETED -->
+
+        <section class="scene completed">
+
+            <div class="checkmark">
+                ✓
+            </div>
+
+            <div class="completed-title">
+                Order completed.
+            </div>
+
+            <div class="completed-subtitle">
+                Another order, taken care of.
+            </div>
+
+        </section>
+
+
+        <!-- SHOT 6: REVENUE UPDATE -->
+
+        <section class="scene final">
+
+            <div class="eyebrow">
+                TODAY'S PERFORMANCE
+            </div>
+
+            <h2>Your kitchen, at a glance.</h2>
+
+            <div class="revenue">
+
+                <small>Today's revenue</small>
+
+                <div class="money" id="final-revenue">
+                    $250.00
+                </div>
+
+                <div class="metrics">
+
+                    <div>
+
+                        <small>Gross profit</small>
+
+                        <b id="final-profit">$63.00</b>
+
+                    </div>
+
+                    <div>
+
+                        <small>Completed orders</small>
+
+                        <b>1</b>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="total success-message">
+
+                <span>✓ Order #001 completed</span>
+
+                <span>+$250.00</span>
+
+            </div>
+
+            <div class="navigation">
+
+                <b>⌂ Home</b>
+                <span>Orders</span>
+                <span>Menu</span>
+                <span>History</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRANSITION OVERLAY -->
+
+        <div class="wipe" aria-hidden="true"></div>
+
+    </main>
+
+
+    <script>
+
+        /* ANIMATION SETTINGS */
+
+        const duration = 10;
+
+        const start = performance.now();
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+
+        /* ELEMENTS */
+
+        const quantity1 = document.getElementById("quantity-1");
+
+        const quantity2 = document.getElementById("quantity-2");
+
+        const quantity3 = document.getElementById("quantity-3");
+
+        const orderTotal = document.getElementById("order-total");
+
+        const createOrder = document.getElementById("create-order");
+
+        const finalRevenue = document.getElementById("final-revenue");
+
+        const finalProfit = document.getElementById("final-profit");
+
+
+        /* CURRENCY FORMAT */
+
+        function currency(amount) {
+
+            return "$" + amount.toFixed(2);
+
+        }
+
+
+        /* ANIMATION LOOP */
+
+        function animate(time) {
+
+            const seconds = ((time - start) / 1000) % duration;
+
+
+            // Select dishes.
+
+            const butterChicken = seconds > 2.9 ? 1 : 0;
+
+            const fishTikka = seconds > 3.4 ? 1 : 0;
+
+            const garlicNaan = seconds > 4.2
+                ? 2
+                : seconds > 3.9 ? 1 : 0;
+
+
+            // Update quantity controls.
+
+            quantity1.textContent = butterChicken
+                ? "− 1 +"
+                : "+";
+
+            quantity2.textContent = fishTikka
+                ? "− 1 +"
+                : "+";
+
+            quantity3.textContent = garlicNaan
+                ? `− ${garlicNaan} +`
+                : "+";
+
+
+            // Calculate the current order total.
+
+            const total =
+                butterChicken * 100 +
+                fishTikka * 140 +
+                garlicNaan * 5;
+
+            orderTotal.textContent = currency(total);
+
+
+            // Simulate pressing the create-order button.
+
+            createOrder.style.transform =
+                seconds > 4.65 && seconds < 4.85
+                    ? "scale(0.96)"
+                    : "scale(1)";
+
+
+            // Animate the final revenue and profit.
+
+            const progress = Math.max(
+                0,
+                Math.min(1, (seconds - 7.8) / 0.65)
+            );
+
+
+            // Ease-out animation for smooth counting.
+
+            const easedProgress =
+                1 - Math.pow(1 - progress, 3);
+
+
+            finalRevenue.textContent =
+                currency(250 * easedProgress);
+
+            finalProfit.textContent =
+                currency(63 * easedProgress);
+
+
+            requestAnimationFrame(animate);
+
+        }
+
+
+        /* START ANIMATION */   
+
+        if (!reducedMotion) {
+
+            requestAnimationFrame(animate);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
