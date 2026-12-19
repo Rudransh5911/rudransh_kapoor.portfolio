@@ -2016,3 +2016,26 @@ button.case-study__live {
     }
 }
 
+
+/* FIX ANIMATED PROJECT THUMBNAILS */
+
+.project__cover {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 0.75rem;
+}
+
+.project__cover iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+}
